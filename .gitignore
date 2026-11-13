@@ -24,3 +24,6 @@ docs
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code (configuracion local, puede contener comandos aprobados)
+.claude/
