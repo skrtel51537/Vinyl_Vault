@@ -7,6 +7,17 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
+    # Una sola PR semanal con las actualizaciones menores y parches; las versiones
+    # mayores llegan en su propia PR para revisarlas aparte.
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Los tipos deben seguir la versión de Node que usan los workflows (24).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
       - "security"
